@@ -20,3 +20,6 @@ case ":$PATH:" in
   *) export PATH="$HOME/.omlx/bin:$PATH" ;;
 esac
 # oMLX: CLI shim path end
+
+
+# export PATH="/Users/julian.dittrich/.rd/bin:$PATH"

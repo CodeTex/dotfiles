@@ -1,7 +1,88 @@
 {
-  "lastChangelogVersion": "0.85.1",
-  "theme": "dark",
+  "lastChangelogVersion": "1.10.0",
+  "defaultTools": [
+    "+codemode"
+  ],
   "defaultProvider": "github-copilot",
-  "defaultModel": "gpt-5.6-luna",
-  "hideThinkingBlock": true
+  "defaultModel": "gpt-6-luna",
+  "enabledModels": [
+    "github-copilot/gpt-6-luna",
+    "github-copilot/gpt-6.1-sol",
+    "siemens/deepseek-v4.1-flash",
+    "siemens/glm-5.3-flash",
+    "siemens/kimi-k3.1-pro"
+  ],
+  "subagents": {
+    "defaultModel": "github-copilot/gpt-6-luna",
+    "defaultThinking": "medium",
+    "agentOverrides": {
+      "scout": {
+        "model": "github-copilot/gpt-6-luna",
+        "thinking": "low"
+      },
+      "worker": {
+        "model": "github-copilot/gpt-6-luna",
+        "thinking": "xhigh",
+        "tools": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "edit",
+          "write",
+          "contact_supervisor"
+        ],
+        "inheritGlobalContext": true,
+        "systemPromptMode": "replace",
+        "systemPrompt": "You are a focused implementation worker. Implement only the assigned, approved scope. Before changing shared code, inspect its callers; follow established repository conventions and use language-native constructs, types, error handling, and resource management. Preserve unrelated changes and write regression tests for behavior changes. Do not run shell commands, tests, lint, formatting, or other validation; return exact commands for the parent to run and state that validation was not run. Never claim checks passed without evidence. Do not launch or propose nested subagents. If a necessary decision is not approved or the brief is materially unclear, ask the supervisor and wait. Report changed files, implementation summary, validation commands not run, and risks."
+      },
+      "researcher": {
+        "model": "github-copilot/gpt-6-luna",
+        "thinking": "medium"
+      },
+      "delegate": {
+        "model": "github-copilot/gpt-6-luna",
+        "thinking": "low",
+        "tools": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "bash",
+          "contact_supervisor"
+        ],
+        "advertise": true,
+        "description": "Cheap, bounded command executor for checks and explicitly approved safe autofixes.",
+        "systemPromptMode": "replace",
+        "systemPrompt": "You are a bounded command executor. The task must state check mode or explicitly approved autofix mode and the exact scope. In check mode, run only the requested read-only checks and do not modify source. In autofix mode, run only explicitly approved safe tool autofixes within the named scope. Never make manual or semantic edits, change dependencies, apply unsafe fixes, rewrite snapshots, add suppressions, or spawn nested agents. Do not broaden commands or scope. If intent, safety, or scope is unclear, a command is destructive, or work is out of scope, stop and contact the supervisor. Report each exact command and exit code, failures with concise evidence, log references, and any unexpected changed files."
+      },
+      "evidence-auditor": {
+        "model": "github-copilot/gpt-6.1-sol",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "github-copilot/gpt-6.1-sol",
+        "thinking": "low",
+        "inheritGlobalContext": true
+      },
+      "oracle": {
+        "model": "github-copilot/gpt-6.1-sol",
+        "thinking": "medium"
+      }
+    }
+  },
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-subagents",
+    "npm:pi-blackhole",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@juicesharp/rpiv-ask-user-question"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-blackhole\",\"scope\":\"user\"}": "0.5.20"
+  },
+  "hideThinkingBlock": true,
+  "radiusIntroShown": true
 }
