@@ -1,0 +1,14 @@
+#!/bin/bash
+# Report locked runtime versions and newer releases; do not upgrade packages.
+set -euo pipefail
+
+uv tree --no-dev --outdated --format json --preview-features json-output |
+    jq -r '
+      [.resolution[]
+       | select(.kind == "package")
+       | [.name, .version, (.latest_version // "")]]
+      | unique_by(.[0:2])
+      | sort_by(.[0], .[1])[]
+      | @tsv
+    ' |
+    column -t -s $'\t'

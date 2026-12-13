@@ -1,42 +1,17 @@
-# If not running interactively, don't do anything (leave this at the top of this file)
+# Keep noninteractive shells free of interactive configuration.
 [[ $- != *i* ]] && return
 
-# Omarchy defaults
-source ~/.local/share/omarchy/default/bash/rc
-
-# - alias
 alias sf='source ~/.bashrc'
 alias vf='vim ~/.bashrc'
 
 alias ls='eza'
-alias l='eza --long -bF'
 alias ll='eza --long -a'
 alias llm='eza --long -a --sort=modified'
 alias la='eza -a --group-directories-first'
 alias tree='eza --tree'
 
-# - init ---
-eval "$(fzf --bash)"
-eval "$(starship init bash)"
-eval "$(zoxide init bash)"
-
-# - wrapper ---
-function fz() {
-    fzf --style full \
-        --preview 'fzf-preview.sh {}' \
-        --bind 'focus:transform-header:file --brief {}' "$@"
-}
-
-function y() {
-    local tmp cwd
-    tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-    command yazi "$@" --cwd-file="$tmp"
-    if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-        builtin cd -- "$cwd"
-    fi
-    command rm -f -- "$tmp"
-}
-
-# - env / paths ---
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac

@@ -17,7 +17,7 @@ $ENV:PWSH_HOME = "$HOME\.config\powershell"
 $ENV:MYVIMRC = "$HOME\.config\vim\.vimrc"
 
 # Starship
-$ENV:STARSHIP_CONFIG = "$HOME\.config\starship\starship.toml"
+$ENV:STARSHIP_CONFIG = "$HOME\.config\starship.toml"
 
 # Zoxide
 $ENV:_ZO_DATA_DIR = "$HOME\.config"

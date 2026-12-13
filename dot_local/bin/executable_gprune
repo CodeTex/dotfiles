@@ -1,0 +1,27 @@
+#!/bin/bash
+# Confirm before force-deleting local branches with removed upstreams.
+set -euo pipefail
+
+git fetch --prune
+gone=$(git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads |
+    awk '$2 == "[gone]" { print $1 }')
+
+branches=()
+while IFS= read -r branch; do
+    [[ -n "$branch" ]] && branches+=("$branch")
+done <<< "$gone"
+
+if (("${#branches[@]}" == 0)); then
+    echo "No gone branches."
+    exit 0
+fi
+
+printf 'Gone branches:\n'
+printf '  %s\n' "${branches[@]}"
+printf 'Force-delete them, including any unmerged commits? [y/N] '
+if ! IFS= read -r answer || [[ "$answer" != [yY] ]]; then
+    echo "Cancelled."
+    exit 0
+fi
+
+git branch -D -- "${branches[@]}"
