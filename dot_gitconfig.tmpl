@@ -9,13 +9,35 @@
     smudge = git-lfs smudge -- %f
     process = git-lfs filter-process
     required = true
+[alias]
+    co = checkout
+    br = branch
+    ci = commit
+    st = status
+[pull]
+    rebase = true
 [push]
     autoSetupRemote = true
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+[commit]
+    verbose = true
+[column]
+    ui = auto
+[branch]
+    sort = -committerdate
+[tag]
+    sort = -version:refname
 [rerere]
     enabled = true
     autoupdate = true
-
-{{- if .git.name }}
+{{- if eq .chezmoi.os "linux" }}
+[user]
+    name = "CodeTex"
+    email = "29424456+CodeTex@users.noreply.github.com"
+{{- else if and .git.name .git.email }}
 [user]
     name = {{ .git.name | quote }}
     email = {{ .git.email | quote }}
